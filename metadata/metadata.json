@@ -1,0 +1,7 @@
+{
+  "name": "Mesin Uang",
+  "description": "Token utilitas Mesin Uang (MU) di jaringan TON untuk ekosistem Kecerdasan Buatan (AI) dan Kecerdasan Ekonomi (EI), akses layanan, serta reward komunitas.",
+  "symbol": "MU",
+  "decimals": 9,
+  "image": "https://warvida.github.io/mesinuang/logo/logo.png"
+}

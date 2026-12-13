@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploy & Mint Mesin Uang (MU) Token</title>
+    <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #38bdf8;
+            --accent: #f59e0b;
+            --text: #f8fafc;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 1px solid #334155;
+        }
+        .logo-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+        p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        #ton-connect-button {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .btn {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 12px;
+            transition: all 0.2s ease;
+        }
+        .btn:disabled {
+            background: #475569;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .btn-mint {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+        }
+        .info-box {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 20px;
+            text-align: left;
+            font-size: 12px;
+            color: #cbd5e1;
+            word-break: break-all;
+        }
+        #status {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .success { background: rgba(74, 222, 128, 0.1); color: #4ade80; border: 1px solid #4ade80; }
+        .error { background: rgba(248, 113, 113, 0.1); color: #f87171; border: 1px solid #f87171; }
+        .pending { background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid #fbbf24; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="logo/logo.png" alt="MU Logo" class="logo-img">
+        <h1>Mesin Uang (MU)</h1>
+        <div class="badge">TON JETTON UTILITY TOKEN</div>
+        <p>Portal Resmi Deploy & Mint 1 Miliar MU Token ke Dompet Anda.</p>
+
+        <div id="ton-connect-button"></div>
+
+        <button id="btn-deploy" class="btn" disabled>1. DEPLOY KONTRAK MU</button>
+        <button id="btn-mint" class="btn btn-mint" disabled>2. MINT 1 MILIAR MU KE WALLET</button>
+
+        <div id="status"></div>
+
+        <div class="info-box">
+            <strong>📋 Target Contract Address (TEP-74):</strong><br>
+            <span>EQDV7oyzrGl5W6m4Icf_iSaL1z7EM0nhTiLE8t3nMuFLh7HF</span><br><br>
+            <strong>👤 Admin Address:</strong><br>
+            <span>EQAleoed649QywoLVz3JUxaeyyGXm10MYOOQ2XKBMCEHTUHT</span><br><br>
+            <a href="https://tonviewer.com/EQDV7oyzrGl5W6m4Icf_iSaL1z7EM0nhTiLE8t3nMuFLh7HF" target="_blank" style="color:#38bdf8;">🔗 Lihat di Tonviewer</a> | 
+            <a href="https://tonscan.org/token/EQDV7oyzrGl5W6m4Icf_iSaL1z7EM0nhTiLE8t3nMuFLh7HF" target="_blank" style="color:#38bdf8;">🔗 Lihat di Tonscan</a>
+        </div>
+    </div>
+
+    <script>
+        const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+            manifestUrl: 'https://warvida.github.io/mesinuang/tonconnect-manifest.json',
+            buttonRootId: 'ton-connect-button'
+        });
+
+        const btnDeploy = document.getElementById('btn-deploy');
+        const btnMint = document.getElementById('btn-mint');
+        const statusDiv = document.getElementById('status');
+
+        const contractAddress = "EQDV7oyzrGl5W6m4Icf_iSaL1z7EM0nhTiLE8t3nMuFLh7HF";
+        const stateInitBase64 = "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";
+        const deployPayload = "te6cckEBAQEADgAAGJRqmLYAAAAAAAAAAOnNeQ0=";
+        const mintPayload = "te6cckEBAQEAMAAAW0kHkTOA3gtrOnZAAAgASvUPO9ceoZYUFq57kqYtPZZDLza6GMHHIbLlAmBCDpt9+Ldi";
+
+        tonConnectUI.onStatusChange(wallet => {
+            if (wallet) {
+                btnDeploy.disabled = false;
+                btnMint.disabled = false;
+                statusDiv.className = "success";
+                statusDiv.innerText = "✅ Wallet Terhubung: " + wallet.account.address.slice(0,6) + "..." + wallet.account.address.slice(-4);
+            } else {
+                btnDeploy.disabled = true;
+                btnMint.disabled = true;
+                statusDiv.innerText = "";
+            }
+        });
+
+        btnDeploy.addEventListener('click', async () => {
+            if (!tonConnectUI.connected) return;
+            statusDiv.className = "pending";
+            statusDiv.innerText = "⏳ Membuka transaksi Deploy di Wallet...";
+
+            const transaction = {
+                validUntil: Math.floor(Date.now() / 1000) + 600,
+                messages: [
+                    {
+                        address: contractAddress,
+                        amount: "150000000",
+                        stateInit: stateInitBase64,
+                        payload: deployPayload
+                    }
+                ]
+            };
+
+            try {
+                const result = await tonConnectUI.sendTransaction(transaction);
+                statusDiv.className = "success";
+                statusDiv.innerText = "🎉 DEPLOY SUCCESSFUL! Sekarang klik tombol 2 untuk Mint 1 Miliar MU.";
+            } catch (e) {
+                statusDiv.className = "error";
+                statusDiv.innerText = "❌ Transaksi Error: " + (e.message || JSON.stringify(e));
+            }
+        });
+
+        btnMint.addEventListener('click', async () => {
+            if (!tonConnectUI.connected) return;
+            statusDiv.className = "pending";
+            statusDiv.innerText = "⏳ Membuka transaksi Mint 1 Miliar MU di Wallet...";
+
+            const transaction = {
+                validUntil: Math.floor(Date.now() / 1000) + 600,
+                messages: [
+                    {
+                        address: contractAddress,
+                        amount: "100000000",
+                        payload: mintPayload
+                    }
+                ]
+            };
+
+            try {
+                const result = await tonConnectUI.sendTransaction(transaction);
+                statusDiv.className = "success";
+                statusDiv.innerText = "💎 MINTING SUCCESSFUL! 1 Miliar MU telah masuk ke Dompet Anda!";
+            } catch (e) {
+                statusDiv.className = "error";
+                statusDiv.innerText = "❌ Transaksi Error: " + (e.message || JSON.stringify(e));
+            }
+        });
+    </script>
+</body>
+</html>

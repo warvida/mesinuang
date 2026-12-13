@@ -1,0 +1,26 @@
+{
+  "name": "mesinuang",
+  "version": "1.0.0",
+  "description": "Mesin Uang (MU) TON Jetton Utility Token",
+  "scripts": {
+    "build": "npx blueprint build",
+    "deploy": "npx blueprint run",
+    "test": "npx blueprint test"
+  },
+  "dependencies": {
+    "@ton-community/func-js": "^0.11.0",
+    "@ton/core": "^0.62.0",
+    "@ton/crypto": "^3.3.0",
+    "@ton/tolk-js": "^0.6.0",
+    "@ton/ton": "^15.0.0",
+    "ts-node": "^10.9.2"
+  },
+  "devDependencies": {
+    "@tact-lang/compiler": "^1.6.0",
+    "@ton/blueprint": "^0.30.0",
+    "@ton/sandbox": "^0.29.0",
+    "@types/jest": "^29.5.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
